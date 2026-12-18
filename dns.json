@@ -1,0 +1,7 @@
+{
+  "note": "سجلات whitecoatclub.org — أي تغيير هنا يطبّقه dns.yml على Porkbun. هسة: نسخة التجربة test بس. يوم النقل (بعد 23/1): سجلات GitHub Pages للدومين الرئيسي (الخطة .github/MOVE.md بالمستودع الأصلي).",
+  "records": [
+    { "type": "CNAME", "name": "test", "content": "mucom50.github.io", "ttl": 600 }
+  ],
+  "remove": []
+}

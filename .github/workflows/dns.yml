@@ -1,0 +1,48 @@
+# 🌐 سجلات الـ DNS مال whitecoatclub.org (Porkbun) من ملف dns.json — حسن 18/12: «اريدك انت تسويها»
+#   يقرا السجلات الموجودة ← يضيف الناقص ويعدّل المختلف ← يمسح اللي بـ remove. يطبع الأسماء والأنواع بس (بلا الرموز).
+#   الرموز بأسرار هالمستودع بس: PORKBUN_API_KEY و PORKBUN_SECRET_KEY (تمر على 🔒 «الأمان والخصوصية»).
+name: dns
+on:
+  push:
+    branches: [main]
+    paths: [dns.json]
+  workflow_dispatch:
+permissions: {}
+concurrency: { group: dns, cancel-in-progress: false }
+jobs:
+  dns:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with: { persist-credentials: false }
+      - env: { PK: "${{ secrets.PORKBUN_API_KEY }}", SK: "${{ secrets.PORKBUN_SECRET_KEY }}" }
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, urllib.request
+          D = "whitecoatclub.org"; A = "https://api.porkbun.com/api/json/v3/"
+          K = {"apikey": os.environ.get("PK", ""), "secretapikey": os.environ.get("SK", "")}
+          if not K["apikey"] or not K["secretapikey"]: sys.exit("❌ الرموز مو موجودة بأسرار المستودع (PORKBUN_API_KEY / PORKBUN_SECRET_KEY)")
+          def call(path, **b):
+              rq = urllib.request.Request(A + path, data=json.dumps({**K, **b}).encode(), headers={"Content-Type": "application/json"})
+              try: r = json.load(urllib.request.urlopen(rq, timeout=30))
+              except urllib.error.HTTPError as e: r = {"status": "ERROR", "message": e.read().decode("utf-8", "replace")[:200]}
+              if r.get("status") != "SUCCESS": sys.exit(f"❌ {path.split('/')[1]}: {r.get('message', r)}")
+              return r
+          want = json.load(open("dns.json"))
+          cur = call(f"dns/retrieve/{D}").get("records", [])
+          sub = lambda n: "" if n == D else n[: -len(D) - 1]
+          have = {(r["type"], sub(r["name"])): r for r in cur}
+          print("الموجود:", ", ".join(sorted(f"{t} {n or '@'}" for t, n in have)) or "ماكو")
+          for x in want.get("remove", []):
+              t, n = x["type"], x.get("name", "")
+              if (t, n) in have: call(f"dns/deleteByNameType/{D}/{t}/{n}"); print(f"🗑️ {t} {n or '@'}")
+          for x in want.get("records", []):
+              t, n, c, ttl = x["type"], x.get("name", ""), x["content"], str(x.get("ttl", 600))
+              same = [r for r in cur if r["type"] == t and sub(r["name"]) == n]
+              if any(r["content"] == c for r in same): print(f"✓ {t} {n or '@'} → {c}"); continue
+              if same and t in ("CNAME", "ALIAS"): call(f"dns/editByNameType/{D}/{t}/{n}", content=c, ttl=ttl); print(f"✏️ {t} {n or '@'} → {c}")
+              else: call(f"dns/create/{D}", name=n, type=t, content=c, ttl=ttl); print(f"➕ {t} {n or '@'} → {c}")
+          print("✅ خلص")
+          PY
