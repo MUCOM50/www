@@ -1,7 +1,75 @@
 {
-  "note": "سجلات whitecoatclub.org — أي تغيير هنا يطبّقه dns.yml على Porkbun. هسة: نسخة التجربة test بس. يوم النقل (بعد 23/1): سجلات GitHub Pages للدومين الرئيسي (الخطة .github/MOVE.md بالمستودع الأصلي).",
+  "note": "سجلات whitecoatclub.org — أي تغيير هنا يطبّقه dns.yml على Porkbun. @ و www = صفحة White Coat Club (المستودع MUCOM50/whitecoatclub، المنصة الأم). test = تجربة نقل MUCOM 50. يوم النقل (بعد 23/1): MUCOM 50 تروح لـ mucom50.whitecoatclub.org (قرار حسن 19/12)، مو @.",
   "records": [
-    { "type": "CNAME", "name": "test", "content": "mucom50.github.io", "ttl": 600 }
+    {
+      "type": "CNAME",
+      "name": "test",
+      "content": "mucom50.github.io",
+      "ttl": 600
+    },
+    {
+      "type": "A",
+      "name": "",
+      "content": "185.199.108.153",
+      "ttl": 600
+    },
+    {
+      "type": "A",
+      "name": "",
+      "content": "185.199.109.153",
+      "ttl": 600
+    },
+    {
+      "type": "A",
+      "name": "",
+      "content": "185.199.110.153",
+      "ttl": 600
+    },
+    {
+      "type": "A",
+      "name": "",
+      "content": "185.199.111.153",
+      "ttl": 600
+    },
+    {
+      "type": "AAAA",
+      "name": "",
+      "content": "2606:50c0:8000::153",
+      "ttl": 600
+    },
+    {
+      "type": "AAAA",
+      "name": "",
+      "content": "2606:50c0:8001::153",
+      "ttl": 600
+    },
+    {
+      "type": "AAAA",
+      "name": "",
+      "content": "2606:50c0:8002::153",
+      "ttl": 600
+    },
+    {
+      "type": "AAAA",
+      "name": "",
+      "content": "2606:50c0:8003::153",
+      "ttl": 600
+    },
+    {
+      "type": "CNAME",
+      "name": "www",
+      "content": "mucom50.github.io",
+      "ttl": 600
+    }
   ],
-  "remove": []
+  "remove": [
+    {
+      "type": "ALIAS",
+      "name": ""
+    },
+    {
+      "type": "CNAME",
+      "name": "*"
+    }
+  ]
 }
