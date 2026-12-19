@@ -1,5 +1,5 @@
 {
-  "note": "🔒 النادي مقفول (طلب حسن 19/12: «اقفل النادي محد يكدر يفوت لأي شي لحد ما نكمل كلشي»). سجلات @ و www و test انشالت من Porkbun حتى محد يستولي على العنوان وGitHub Pages مطفية. للفتح: انقل locked_records إلى records، وامسح آخر 4 سطور من remove (A @ و AAAA @ و CNAME www و CNAME test)، وارجع الريبوهات public. — سجلات whitecoatclub.org — أي تغيير هنا يطبّقه dns.yml على Porkbun. @ و www = صفحة White Coat Club (المستودع MUCOM50/whitecoatclub، المنصة الأم). test = تجربة نقل MUCOM 50. يوم النقل (بعد 23/1): MUCOM 50 تروح لـ mucom50.whitecoatclub.org (قرار حسن 19/12)، مو @.",
+  "note": "النادي مفتوح (طلب حسن 20/12: «تفك القفل عن المنصة» حتى يجربون لعبة القصة). @ و www = صفحة White Coat Club (المستودع MUCOM50/whitecoatclub، المنصة الأم). للقفل: انقل records إلى locked_records، ورجّع A @ و AAAA @ و CNAME www إلى remove، وسد المستودع وPages. test = تجربة نقل MUCOM 50، بعدها مقفولة بـ locked_records. سجلات whitecoatclub.org: أي تغيير هنا يطبّقه dns.yml على Porkbun. يوم النقل (بعد 23/1): MUCOM 50 تروح لـ mucom50.whitecoatclub.org (قرار حسن 19/12)، مو @.",
   "remove": [
     {
       "type": "ALIAS",
@@ -8,18 +8,6 @@
     {
       "type": "CNAME",
       "name": "*"
-    },
-    {
-      "type": "A",
-      "name": ""
-    },
-    {
-      "type": "AAAA",
-      "name": ""
-    },
-    {
-      "type": "CNAME",
-      "name": "www"
     },
     {
       "type": "CNAME",
@@ -32,7 +20,9 @@
       "name": "test",
       "content": "mucom50.github.io",
       "ttl": 600
-    },
+    }
+  ],
+  "records": [
     {
       "type": "A",
       "name": "",
@@ -87,6 +77,5 @@
       "content": "mucom50.github.io",
       "ttl": 600
     }
-  ],
-  "records": []
+  ]
 }
